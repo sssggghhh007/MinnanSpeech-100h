@@ -6,7 +6,7 @@
 | --- | --- |
 | `id` | 片段稳定编号，不是说话人编号 |
 | `audio` | 相对数据包根目录的音频路径 |
-| `series` / `series_title` | 对外来源组编号或概括名称，不列具体作品名 |
+| `series` | 对外来源组编号或概括名称，不列具体作品名 |
 | `episode_id` | 集级来源编号，也是说话人编号的有效范围 |
 | `duration_s`, `sample_rate`, `channels`, `frames` | 片段时长与实际音频信息；精确总时长按帧数计算 |
 | `source_audio_start_s` / `source_audio_end_s` | 在提取后源音频中的片段位置 |
