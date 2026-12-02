@@ -1,14 +1,17 @@
-# 下载状态
+# 下载与校验
 
-**完整音频包尚未公开上线，当前没有可用的公开下载链接。** 本仓库先提供介绍、数据卡、统计和标签说明，不将准备中的文件描述成已经可以下载。
+MinnanSpeech-100h v1 于 **2026-12-03（北京时间）**公开，许可为 [Apache-2.0](LICENSE)。
 
-已整理候选集有 121,018 段、100.0006525 小时；既有内部交付 ZIP 约 9.20 GB。最终对外包将保留相同音频，对说明、来源名称和发布状态作相应整理，并重新生成元数据校验值和压缩包 SHA256。最终包大小以实际生成文件为准。
+- [ModelScope 数据集](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h)
+- [下载 MinnanSpeech-100h.zip](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h/resolve/master/MinnanSpeech-100h.zip?view=false)
+- [下载 SHA-256 校验文件](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h/resolve/master/MinnanSpeech-100h.zip.sha256?view=false)
 
-上线时，本页将补充：
+ZIP 大小：**9,196,473,547 字节**（约 9.20 GB），含 **121,018 段、100.0006525 小时**音频。
 
-1. 公开下载地址、版本与发布日期。
-2. 实际文件名、精确字节数及 SHA256。
-3. 解压目录、清单字段、使用范围和已知限制。
-4. 与既有候选包的变更记录；若仅变更元数据，也会明确说明。
+~~~text
+SHA-256  4b495feaa85ce304a87effc018e45eb6578bb7f3b9d3bce406fdf5121c31829a
+~~~
 
-在此之前，请不要把本仓库的网址当成完整音频已发布的证明，也不要自行根据其他平台的同名文件推断其真实性。
+Linux/macOS 下载后可执行 `shasum -a 256 MinnanSpeech-100h.zip`；Windows PowerShell 可执行 `Get-FileHash -Algorithm SHA256 .\MinnanSpeech-100h.zip`。比对通过后解压，`segments.jsonl` 中的 `audio` 是相对解压目录的路径。包内 `SHA256SUMS` 可进一步检验各文件。
+
+公开版保留原音频字节、字幕、ASR 和说话人时间段，清理了内部来源字段并重新生成校验文件；早期内部 ZIP 的校验值不适用。
