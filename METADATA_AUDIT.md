@@ -1,5 +1,7 @@
 # MinnanSpeech-100h | Audit the duration and speaker counts from metadata
 
+[Hugging Face dataset card](https://huggingface.co/datasets/sssggghhh/MinnanSpeech-100h) · Try Hokkien speech translation, download the episode split example and evaluate on independently transcribed clips.
+
 How close is “100 hours” to the reported total? We maintain [MinnanSpeech-100h](https://github.com/sssggghhh007/MinnanSpeech-100h), a collection of 121,018 Hokkien dialogue clips. This check uses one public JSON file and requires no audio. It helps researchers distinguish a rounded dataset name, a precise duration and the availability of automatic labels.
 
 ## Check the arithmetic
