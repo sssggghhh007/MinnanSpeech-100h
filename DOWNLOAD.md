@@ -2,6 +2,7 @@
 
 MinnanSpeech-100h v1 于 **2026-12-03（北京时间）**公开，许可为 [Apache-2.0](LICENSE)。
 
+- [Hugging Face 数据卡](https://huggingface.co/datasets/sssggghhh/MinnanSpeech-100h) · 126 条可试听样本、121,018 条索引及示例划分脚本
 - [ModelScope 数据集](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h)
 - [下载 MinnanSpeech-100h.zip](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h/resolve/master/MinnanSpeech-100h.zip?view=false)
 - [下载 SHA-256 校验文件](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h/resolve/master/MinnanSpeech-100h.zip.sha256?view=false)
