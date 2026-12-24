@@ -4,7 +4,7 @@
 
 121,018 段 · 16 kHz · 单声道 FLAC
 
-面向闽南语语音研究，提供原始字幕、简体字幕、两路自动语音识别结果，以及按集编号的说话人时间段。
+欢迎在许可范围内用这 **100 小时闽南语对白** 训练语音翻译模型、试验低资源语音识别，或用留出的录音做独立评测。打开[Hugging Face 数据卡](https://huggingface.co/datasets/sssggghhh/MinnanSpeech-100h)可试听样本、查完整索引和获取划分脚本。
 
 [ModelScope 数据集](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h) · [下载 ZIP（9.20 GB）](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h/resolve/master/MinnanSpeech-100h.zip?view=false) · [🔊 在线试听](#先试听) · [SHA256](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h/resolve/master/MinnanSpeech-100h.zip.sha256?view=false) · [下载与校验](DOWNLOAD.md) · [📋 数据卡](DATA_CARD.md) · [📜 Apache 2.0](LICENSE)
 
@@ -19,17 +19,15 @@
 | **人工核验** | 未逐条人工听审，不是人工精标语料 |
 | **默认划分** | 未提供训练集、验证集或测试集划分 |
 
-> **重要**　本数据不能直接当作人工核验的闽南语逐字转写集或说话人基准。字幕、ASR 和说话人标签都是不同性质的字段，请先按研究目标确认标签含义。
-
 **快速导航**　[研究用途](#本数据适合什么研究) · [文件结构](#文件结构) · [质量与局限](#质量与局限) · [来源与许可](#来源许可与反馈)
 
 ## 本数据适合什么研究
 
-- 闽南语语音到普通话书面文本的识别与语音翻译探索。
-- 字幕与音频对齐、低资源方言数据筛选及噪声标签研究。
-- 说话人区间处理的初步实验；这些自动标签不是人工说话人评测基准。
+- **闽南语语音翻译成普通话字幕**。用录音和 `text` 配对做微调，在未参与训练的集上对比微调前后的人名、数字和否定词翻译。
+- **闽南语逐字识别**。两路 ASR 可用于伪标签实验。先留出一批录音，请熟悉闽南语的人独立听写，再以人工参考计算字错率。
+- **复现实验划分**。下载[按集划分脚本](https://huggingface.co/datasets/sssggghhh/MinnanSpeech-100h/blob/main/split_example.py)，在解压目录运行 `python split_example.py`。按集划分的示例得到训练 76.91 小时、开发候选 10.38 小时、测试候选 12.71 小时。没有官方划分，请另外排查跨集说话人和重复对白。
 
-本项目尚未报告微调收益或独立人工准确率。
+我们重新解码了 v1 公开包里的全部 121,018 段 FLAC，逐个核对了文件 SHA-256 和采样帧数，全部与清单一致。合计 100.0006525 小时，包内没有发现解码后完全相同的音频。 普通话字幕多为意译，不能用作闽南语逐字真值。两路 ASR 和集内说话人标签都未经逐条人工核验。现阶段没有经独立人工听写验证的转写准确率，也没有实测的微调增益。
 
 ## 先试听
 
@@ -72,8 +70,8 @@ SHA256SUMS             # 完整性校验
 
 数据整理自公开可访问的网络媒体。公开版本未列具体作品名和内部溯源表；这不等于声音已匿名化，也不改变原始内容的权利归属。Apache 2.0 适用于维护者有权发布的项目内容，具体范围与反馈方式见 [NOTICE.md](NOTICE.md)。
 
-完整音频和标签托管在 ModelScope，GitHub 提供项目说明与下载校验指南。一般问题请提交 [GitHub Issue](https://github.com/sssggghhh007/MinnanSpeech-100h/issues)。权利问题请提供对应片段 ID，不要在公开评论中上传身份证件等敏感资料。
+可从 ModelScope 获取完整包，GitHub 提供校验指南。欢迎分享训练时长、数据划分、参考稿制作方法及评测结果。一般问题请提交 [GitHub Issue](https://github.com/sssggghhh007/MinnanSpeech-100h/issues)。权利问题请提供对应片段 ID，不要在公开评论中上传身份证件等敏感资料。
 
 ---
 
-**English summary.** MinnanSpeech-100h is a 100-hour Hokkien (Southern Min) conversational speech collection with 121,018 FLAC clips, Mandarin subtitle-derived text, two automatic ASR outputs, and episode-scoped speaker intervals. Text and speaker labels are machine-generated and have not been verified by line-by-line manual listening. The complete dataset is hosted on [ModelScope](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h).
+**English summary.** MinnanSpeech-100h is a 100-hour Hokkien (Southern Min) conversational speech collection with 121,018 FLAC clips, Mandarin subtitle-derived text, two automatic ASR outputs, and episode-scoped speaker intervals. Text and speaker labels are machine-generated and have not been verified by line-by-line manual listening. For training and evaluation, see the [Hugging Face card](https://huggingface.co/datasets/sssggghhh/MinnanSpeech-100h) and download the full dataset from [ModelScope](https://modelscope.cn/datasets/sssggghhh/MinnanSpeech-100h).
